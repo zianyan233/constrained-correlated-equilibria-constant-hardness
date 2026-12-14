@@ -2,5 +2,30 @@
   "title": "Constant-Accuracy Hardness of Constrained Correlated Equilibria",
   "author": "Yuanhongde Wang",
   "status": "preprint",
-  "problem_source": {"venue": "NeurIPS 2025", "authors": "Bernasconi, Castiglioni, Celli and Farina", "locator": "Section 3.2, p. 8", "url": "https://arxiv.org/pdf/2506.01899v2#page=8"}
+  "problem_source": {
+    "venue": "NeurIPS 2025",
+    "authors": "Bernasconi, Castiglioni, Celli and Farina",
+    "locator": "Section 3.2, p. 8",
+    "url": "https://arxiv.org/pdf/2506.01899v2#page=8"
+  },
+  "problemSources": [
+    {
+      "label": "NeurIPS 2025 · Bernasconi–Castiglioni–Celli–Farina, §3.2, p. 8",
+      "url": "https://arxiv.org/pdf/2506.01899v2#page=8"
+    }
+  ],
+  "date": "2026-12-15",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "zenodoDoi": "10.5281/zenodo.25215994",
+  "verification": "Constant-accuracy PPAD-hardness with two actions and at most two costs per player, for constrained CE and CCE. Three Lean checks cover arithmetic transfer, not the whole reduction.",
+  "aiDisclosure": "AI tools assisted research, drafting, and verification; internal review is not external peer review."
 }
