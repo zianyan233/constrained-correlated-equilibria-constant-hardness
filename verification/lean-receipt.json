@@ -1,0 +1,49 @@
+{
+  "source": {
+    "EdgeCopyTransfer": "b1f163d8af051987956d65944a156e6cad38765be31d83641cf5281607efff3f"
+  },
+  "rows": [
+    {
+      "name": "EdgeCopyTransfer",
+      "rc": 0,
+      "elapsed": 2.197,
+      "rss_sample": 984108,
+      "rss_child_highwater": 993184,
+      "min_mem": 8480788,
+      "min_disk": [
+        6441912,
+        5103192
+      ],
+      "stdout_sha": "32e66e6f3854ee1cc21768f4e2d530ba406b15eca96d9354a68613e618cc6338",
+      "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": null
+    }
+  ],
+  "axioms": [
+    [
+      "EdgeCopyTransfer.signedMassPayoff",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "EdgeCopyTransfer.decodeOneThird",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "EdgeCopyTransfer.scalarDecode",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ]
+  ],
+  "pin": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

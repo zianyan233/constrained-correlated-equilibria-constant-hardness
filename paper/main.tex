@@ -1,0 +1,271 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\IfFileExists{fonts/lmroman10-regular.otf}{
+\setmainfont{lmroman10-regular.otf}[Path=fonts/,BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setmathfont{latinmodern-math.otf}[Path=fonts/]
+}{\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\rule{.65ex}{.65ex}\par}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\CCE}{\mathrm{CCE}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\PPAD}{\mathrm{PPAD}}
+\title{Constant-Accuracy Hardness of Constrained Correlated Equilibria}
+\author{Yuanhongde Wang\\
+\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In generalized games, the feasibility of a player's deviation may depend
+on the other players' behavior. Bernasconi, Castiglioni, Celli, and
+Farina (NeurIPS 2025) give hardness for inverse-polynomial accuracy
+when the number of actions and constraints per player is bounded.
+They ask whether both restrictions can be retained at constant
+accuracy. We prove $\PPAD$-hardness with two actions, at most two cost
+constraints per player, and fixed positive incentive error and safety
+slack. The construction assigns a separate constrained player to each
+directed payoff edge of a degree-three polymatrix game. This allows
+one to bound the effect of correlation separately on each edge,
+rather than to sum an incentive error over all players. The payoff
+graph is bipartite and the normalized payoffs are constant-sum.
+\end{abstract}
+
+\section{Problem and result}
+We address the constant-approximation question in Section~3.2,
+p.~8, of Bernasconi, Castiglioni, Celli, and Farina~\cite{bccf}.
+We use the same graphical encoding that allows a bounded-degree
+polymatrix game to be described without its exponential-size
+normal form.
+
+A game has finitely many players, each with action set $\{0,1\}$.
+The utility $U_P$ and costs $C_P^\ell$ of a player $P$ are
+functions of the action profile. For a joint law $z$, write
+$U_P(z)$ and $C_P^\ell(z)$ for their expectations. For
+$s\in\Delta(\{0,1\})$, write $z^{P\leftarrow s}$ for the law
+obtained by replacing $P$'s action by an independent draw from $s$,
+leaving the joint marginal of the other players unchanged. In
+particular no other player's action is observed by the player making
+this deviation. The deviation set for constrained $\CCE$ consists
+of \emph{all} these constant randomized maps. For constrained
+$\CE$ the set additionally allows any stochastic map of the
+player's recommendation. A deviation is safe if all the deviating
+player's resulting expected costs are at most zero. The solution
+law $z$ is required to have all expected costs at most $\nu$, and
+to satisfy
+\[
+ U_P(z)\ \geq\ U_P(z')-\epsilon'
+\]
+for every player $P$ and every law $z'$ obtained by one of its safe
+deviations. Thus the output slack $\nu$ does not relax the test
+for a safe deviation. Following~\cite{bccf}, we must promise that a
+safe deviation exists for every player and every joint law and use
+an output representation as an explicit mixture of product laws.
+
+\begin{theorem}\label{thm}
+There are fixed positive rational constants $\epsilon'$ and $\nu$
+for which finding an $\epsilon'$-approximate constrained
+$\CCE$ with output safety slack $\nu$ is $\PPAD$-hard.
+The result holds with two actions per player, at most two cost
+constraints per player, utilities in $[0,1]$, costs in $[-1,1]$,
+and a bounded-degree graphical representation. It also holds for
+constrained $\CE$ with the same parameters. The payoff part is
+bipartite and zero-sum after removing fixed utility offsets.
+\end{theorem}
+
+\section{Reduction}
+\paragraph{Source hardness and normalization.}
+Rubinstein's degree-three, two-action polymatrix hardness
+theorem~\cite[Theorem~1]{rubinstein} supplies constant-accuracy
+$\PPAD$-hardness of approximate Nash equilibrium; it is also
+stated as Theorem~2.1 of~\cite{bccf}. The underlying graph can
+even be bipartite, a restriction we do not need. Write $V$ for
+its vertices, $d_i$ for vertex $i$'s degree, and $D=3$ for the
+fixed degree bound. For each ordered incident pair $i,j$,
+let $A_{ij}$ be the $2\times2$ payoff matrix for player $i$
+against $j$, with $i$'s action indexing rows. The two matrices
+of an edge need not agree or be opposite.
+
+We may take $A_{ij}\in[0,1]^{2\times2}$ and use the payoff sum
+$\sum_j x_i^\top A_{ij}x_j$, with a fixed hardness tolerance
+$\epsilon_0>0$. With per-edge bounded payoffs, a global constant
+affine rescaling of the edge matrices only rescales unilateral
+gains by a fixed constant; replacing a degree-normalized sum by
+an unnormalized sum also costs at most a factor $D$.
+For completeness, the same conclusion holds if the source
+normalization bounds total utilities in $[0,1]$ rather than
+bounding each edge. Indeed, set
+$\Delta_{ij}(b)=A_{ij}(1,b)-A_{ij}(0,b)$ in that representation.
+Each sum $\sum_j\Delta_{ij}(b_j)$ lies in $[-1,1]$, so
+$|\Delta_{ij}(b)-\Delta_{ij}(0)|\leq2$ by changing only $b_j$.
+Put $B_i=\sum_j\Delta_{ij}(0)$; $|B_i|\leq1$. For nonisolated
+$i$, choose any neighbor $j_i$ and define new matrices with first
+row $1/2$ and second row
+\[
+ \frac12+
+ \frac{\Delta_{ij}(b)-\Delta_{ij}(0)+B_i{\bf 1}_{j=j_i}}{6}.
+\]
+Their entries are in $[0,1]$. The sum of the new row differences
+is exactly one sixth of the original sum, so this change only
+rescales unilateral gains. Isolated vertices already have no
+incentive constraints. For maximum degree three all of these
+choices preserve constant hardness after changing $\epsilon_0$,
+and require only rational local transformations.
+
+\paragraph{Players, payoffs, and costs.}
+Create a right player $R_i$ for every $i\in V$, and a separate
+left player $L_{ij}$ for every directed payoff edge $i\to j$.
+The edge term for $R_i$ and the payoff for $L_{ij}$ are respectively
+\[
+ \frac{1}{D}A_{ij}(a_{R_i},a_{L_{ij}}),
+ \qquad
+ 1-\frac{1}{D}A_{ij}(a_{R_i},a_{L_{ij}}).
+\]
+The utility of $R_i$ is its sum over the $d_i$ neighbors. All
+utilities are in $[0,1]$. For each directed edge the two terms sum
+to one on every action profile. Hence total uncentered payoff is a
+constant, the number of directed edges. Subtracting one from
+each left player's utility gives a literal zero-sum game between
+the two teams without changing any unilateral gain. We use the
+uncentered payoffs in the input so that the stipulated utility
+range is satisfied.
+
+For $L_{ij}$, use exactly the two signed costs
+\[
+ {\bf 1}_{a_{L_{ij}}=1}-{\bf 1}_{a_{R_j}=1},
+ \qquad
+ {\bf 1}_{a_{R_j}=1}-{\bf 1}_{a_{L_{ij}}=1}.
+\]
+Right players have no costs, or two identically zero costs if a
+shared count is required. Each left player has one payoff neighbor
+and one other vertex in its cost tables. In the full dependency
+graph each right player occurs in at most three payoff interactions
+and at most three further copy-cost interactions. All entries and
+tables have polynomial encoding length.
+
+For any joint law $z$, write $q_i$ for the marginal of $R_i$ and
+$p_{ij}$ for the marginal of $L_{ij}$. The deviation
+$z^{L_{ij}\leftarrow q_j}$ has each left cost exactly zero.
+This proves the safe-deviation existence promise for every $z$,
+not just for computed equilibria. Right players can use any
+constant deviation. In a $\nu$-safe solution law,
+\begin{equation}\label{eq:copy}
+ |p_{ij}(1)-q_j(1)|\leq\nu,\qquad
+ \|p_{ij}-q_j\|_1\leq2\nu.
+\end{equation}
+No joint independence is implied or required by these costs.
+
+\paragraph{Decode a Nash profile.}
+For any returned solution law $z$ put
+\[
+ W_{ij}=\mathbb E_z[A_{ij}(a_{R_i},a_{L_{ij}})].
+\]
+Apply the incentive inequality for $L_{ij}$ to its safe constant
+deviation. After that reset, the new action of $L_{ij}$ has law
+$q_j$ and is independent of the unchanged action of $R_i$ with
+law $q_i$. Consequently
+\begin{equation}\label{eq:left}
+ 1-\frac{W_{ij}}D
+ \geq 1-\frac{q_i^\top A_{ij}q_j}D-\epsilon',
+ \qquad
+ W_{ij}\leq q_i^\top A_{ij}q_j+D\epsilon'.
+\end{equation}
+This comparison is local to one directed payoff edge; no sum over
+unrelated players is used.
+
+For an arbitrary mixed action $s_i$, the right player's constant
+deviation is safe. Its payoff inequality and~\eqref{eq:copy} give
+\begin{equation}\label{eq:right}
+ \sum_j W_{ij}
+ \geq \sum_j s_i^\top A_{ij}p_{ij}-D\epsilon'
+ \geq \sum_j s_i^\top A_{ij}q_j-2d_i\nu-D\epsilon'.
+\end{equation}
+The final bound uses $A_{ij}\in[0,1]^{2\times2}$ and that
+$s_i$ is a distribution. Sum~\eqref{eq:left} over the neighbors
+of $i$ and compare with~\eqref{eq:right}:
+\[
+ \sum_j(s_i-q_i)^\top A_{ij}q_j
+ \leq D(d_i+1)\epsilon'+2d_i\nu
+ \leq 12\epsilon'+6\nu.
+\]
+Take a fixed positive rational $\theta<\epsilon_0/18$ and set
+$\epsilon'=\nu=\theta$. The profile $(q_i)_{i\in V}$ is an
+$\epsilon_0$-approximate Nash equilibrium of the source game.
+Only constant deviations were used in decoding, so the implication
+also applies to the stronger $\CE$ notion. This proves the
+hardness assertion.
+
+\section{Representations and scope}
+The game's local tables have constant size per player and per
+edge. The marginal of a player in a written mixture of product
+laws is the weighted sum of that player's listed factors, so the
+decoder runs in polynomial time in the written output length.
+The reduction neither asks for a table over all action profiles
+nor assumes that the reported law itself is a single product.
+Equivalently, the proof inspects only vertex marginals and
+pair distributions on payoff edges. Preserving these polynomially
+many moments preserves every relevant expected cost and every
+expected payoff after a local stochastic deviation. Any real
+feasible solution's moment vector therefore also has a
+polynomial-support convex representation by profiles, by
+Carath\'eodory's theorem; no algorithm for finding that
+representation is needed for decoding.
+
+The constructed instances also have an exact feasible constrained
+$\CE$. Given any exact Nash equilibrium of the original
+polymatrix game, let all right players play their Nash marginals
+independently and let each left copy independently match the
+corresponding marginal. A safe left deviation must retain that
+marginal, so, by independence, it retains its payoff. A right
+player cannot gain from remapping its recommendations because
+each action in the support of its original Nash mixture is a
+best response. This existence observation is distinct from the
+pointwise safe-deviation promise verified above. Rounding each Nash
+Bernoulli parameter to a sufficiently fine rational grid and using
+the same rounded parameter for its copies keeps the two costs
+exactly zero. Since each normalized payoff involves at most $D$
+bounded edge terms and a two-action distribution has $\ell_1$
+change at most twice its parameter change, the resulting right
+incentive errors can be made smaller than the fixed $\epsilon'$.
+For example, if each parameter moves by at most $r$, any right
+utility changes by at most $4r$ and any right deviating payoff
+changes by at most $2r$, so $6r\leq\epsilon'$ suffices.
+The left utilities still have no safe gain. Thus a rational
+single-product solution of polynomial encoding length exists.
+
+The result is a $\PPAD$-hardness reduction in the source's
+graphical and output conventions, not a statement about the
+complexity of writing an explicit normal-form table or a separate
+membership proof. Both the approximation error and feasibility
+slack are genuine constants. It concerns constrained equilibria,
+not computational hardness of the unconstrained bipartite
+zero-sum payoff game.
+
+\paragraph{Reproducibility and AI use.}
+The accompanying rational fixture checks the two local transfer
+inequalities, safety, and decoding on genuinely correlated
+mixtures. It does not certify the external polymatrix hardness
+theorem. The checked Lean 4 module proves the signed marginal-error
+bound, the degree-three inequality combination, and the scalar error
+decode. It does not formalize the game reduction or PPAD-hardness.
+AI assistance was used to develop, draft, and internally
+review this work; internal review is not external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{bccf}
+M.~Bernasconi, M.~Castiglioni, A.~Celli, and G.~Farina.
+The complexity of correlated equilibria in generalized games.
+\emph{NeurIPS}, 2025.
+\href{https://papers.nips.cc/paper_files/paper/2025/file/5e460d0374fea1e9f83febeb45a1d287-Paper-Conference.pdf}{Official proceedings paper};
+\href{https://arxiv.org/abs/2506.01899}{arXiv:2506.01899}.
+
+\bibitem{rubinstein}
+A.~Rubinstein.
+Inapproximability of Nash equilibrium.
+\emph{STOC}, 2015; \emph{SIAM Journal on Computing} 47(3), 2018.
+\href{https://arxiv.org/abs/1405.3322}{arXiv:1405.3322};
+\href{https://doi.org/10.1137/15M1039274}{journal version}.
+\end{thebibliography}
+\end{document}
